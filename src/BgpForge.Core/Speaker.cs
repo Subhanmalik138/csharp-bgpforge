@@ -330,7 +330,9 @@ public sealed class BgpSpeaker
             if (best.PeerName == session.Config.Name) continue;              // never send a route back
             if (best.Source == PeerKind.IBgp && kind == PeerKind.IBgp) continue; // iBGP split horizon
             if (best.Attributes.Communities.Contains(Communities.NoAdvertise)) continue;
-            if (kind == PeerKind.EBgp &&
+            // NO_EXPORT blocks re-advertisement outside the AS; the originator
+            // still announces it to its eBGP neighbours, who then stop there.
+            if (kind == PeerKind.EBgp && !best.IsLocal &&
                 best.Attributes.Communities.Contains(Communities.NoExport)) continue;
             if (!session.Config.Export.Permits(prefix)) continue;
 

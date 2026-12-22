@@ -1,0 +1,60 @@
+{
+  "actions": [],
+  "links": [
+    {
+      "a": "provider",
+      "aAddress": "172.16.0.1",
+      "b": "border",
+      "bAddress": "172.16.0.2",
+      "bImport": {
+        "communities": [
+          "65010:100"
+        ],
+        "localPref": 150
+      }
+    },
+    {
+      "a": "border",
+      "aAddress": "10.10.0.1",
+      "b": "core1",
+      "bAddress": "10.10.0.2"
+    },
+    {
+      "a": "core1",
+      "aAddress": "10.10.1.2",
+      "b": "core2",
+      "bAddress": "10.10.1.3"
+    },
+    {
+      "a": "border",
+      "b": "core2",
+      "aAddress": "10.10.2.1",
+      "bAddress": "10.10.2.3"
+    }
+  ],
+  "speakers": [
+    {
+      "as": 64496,
+      "name": "provider",
+      "originate": [
+        "192.0.2.0/24"
+      ],
+      "routerId": "9.9.9.9"
+    },
+    {
+      "as": 65010,
+      "name": "border",
+      "routerId": "10.10.10.1"
+    },
+    {
+      "as": 65010,
+      "name": "core1",
+      "routerId": "10.10.10.2"
+    },
+    {
+      "as": 65010,
+      "name": "core2",
+      "routerId": "10.10.10.3"
+    }
+  ]
+}

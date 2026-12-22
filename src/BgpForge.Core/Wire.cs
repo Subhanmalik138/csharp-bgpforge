@@ -451,7 +451,7 @@ public static class Wire
     internal static uint ReadU32(ReadOnlySpan<byte> bytes, int offset) =>
         (uint)(bytes[offset] << 24 | bytes[offset + 1] << 16 | bytes[offset + 2] << 8 | bytes[offset + 3]);
 
-    internal static byte[] U32Bytes(uint value) =>
+    public static byte[] U32Bytes(uint value) =>
         new[] { (byte)(value >> 24), (byte)(value >> 16), (byte)(value >> 8), (byte)value };
 
     private static void WriteU32(List<byte> bytes, uint value) => bytes.AddRange(U32Bytes(value));

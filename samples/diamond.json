@@ -1,0 +1,63 @@
+{
+  "actions": [],
+  "links": [
+    {
+      "a": "origin",
+      "aAddress": "10.0.12.1",
+      "b": "west",
+      "bAddress": "10.0.12.2"
+    },
+    {
+      "a": "origin",
+      "aAddress": "10.0.13.1",
+      "b": "east",
+      "bAddress": "10.0.13.2"
+    },
+    {
+      "a": "west",
+      "aAddress": "10.0.24.2",
+      "b": "edge",
+      "bAddress": "10.0.24.4"
+    },
+    {
+      "a": "east",
+      "aAddress": "10.0.34.3",
+      "b": "edge",
+      "bAddress": "10.0.34.4",
+      "bImport": {
+        "localPref": 200
+      }
+    }
+  ],
+  "speakers": [
+    {
+      "as": 65001,
+      "name": "origin",
+      "originate": [
+        "203.0.113.0/24",
+        {
+          "communities": [
+            "NO_EXPORT"
+          ],
+          "prefix": "198.51.100.0/24"
+        }
+      ],
+      "routerId": "1.1.1.1"
+    },
+    {
+      "as": 65002,
+      "name": "west",
+      "routerId": "2.2.2.2"
+    },
+    {
+      "as": 65003,
+      "name": "east",
+      "routerId": "3.3.3.3"
+    },
+    {
+      "as": 65004,
+      "name": "edge",
+      "routerId": "4.4.4.4"
+    }
+  ]
+}
